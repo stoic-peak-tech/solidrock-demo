@@ -1,0 +1,140 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PostRow from '../components/PostRow.astro';
+import { siteConfig } from '../site.config';
+import { getPosts } from '../lib/content';
+const latest = siteConfig.features.blog ? (await getPosts()).slice(0, 3) : [];
+---
+<Layout>
+  <div class="hero">
+    <svg class="land" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#1c2a2a"/><stop offset=".55" stop-color="#6b6a44"/><stop offset="1" stop-color="#d9a35a"/>
+        </linearGradient>
+      </defs>
+      <rect width="1200" height="520" fill="url(#sky)"/>
+      <circle cx="930" cy="330" r="64" fill="#f3c77a" opacity=".85"/>
+      <path d="M0 380 C150 330 300 350 470 372 C650 395 800 330 1000 345 C1100 352 1160 365 1200 360 V520 H0z" fill="#3a5030"/>
+      <path d="M0 430 C200 400 380 425 600 432 C820 440 1000 405 1200 420 V520 H0z" fill="#4b6638"/>
+      <g fill="#1f2a1c">
+        <rect x="90" y="396" width="8" height="70"/><rect x="230" y="402" width="8" height="66"/><rect x="370" y="408" width="8" height="64"/><rect x="510" y="412" width="8" height="62"/><rect x="650" y="414" width="8" height="64"/><rect x="790" y="410" width="8" height="66"/><rect x="930" y="404" width="8" height="68"/><rect x="1070" y="398" width="8" height="72"/>
+        <path d="M60 414H1140V420H60zM60 440H1140V446H60z"/>
+      </g>
+      <g fill="#1b2318"><rect x="1120" y="250" width="14" height="200"/><ellipse cx="1127" cy="240" rx="90" ry="70"/><ellipse cx="1060" cy="285" rx="50" ry="38"/></g>
+      <path d="M0 470 C300 450 700 475 1200 455 V520 H0z" fill="#32472a"/>
+    </svg>
+    <div class="wrap">
+      <p class="place">London, Kentucky</p>
+      <h1>Rescue. Rehabilitation. Hope.</h1>
+      <p class="lead">We take in horses and dogs that need a second chance, care for them well, and make room for people to heal alongside them.</p>
+      <div class="cta">
+        <a class="btn primary" href="#give">Support the rescue</a>
+        <a class="btn ghost" href="#adopt">How adoption works</a>
+      </div>
+    </div>
+  </div>
+
+  <section class="mission" id="mission">
+    <div class="wrap">
+      <p class="eyebrow">Our mission</p>
+      <blockquote>To provide rescue, rehabilitation, and compassionate care for horses and dogs, while fostering hope, healing, and personal growth through Christ-centered programs.</blockquote>
+      <p class="verse">Add a favorite verse or a line from the founders here.</p>
+    </div>
+  </section>
+
+  <section id="care">
+    <div class="wrap">
+      <p class="eyebrow">What we do</p>
+      <h2>Three kinds of care, one farm</h2>
+      <p class="intro">Every animal arrives with a different story. Each one gets time, medical attention and patient handling before anything else.</p>
+      <div class="cards">
+        <article class="card">
+          <div class="ph" role="img" aria-label="Photo placeholder: horse in pasture">Photo: horse in pasture</div>
+          <h3>Horses</h3>
+          <p>Rescue, rehabilitation and rehoming for horses that have been neglected, surrendered or left without a place to go.</p>
+        </article>
+        <article class="card">
+          <div class="ph" role="img" aria-label="Photo placeholder: rescue dog">Photo: rescue dog</div>
+          <h3>Dogs</h3>
+          <p>Dogs and puppies are vaccinated, loved up and matched with families through a careful application process.</p>
+        </article>
+        <article class="card">
+          <div class="ph" role="img" aria-label="Photo placeholder: people with animals">Photo: people and animals</div>
+          <h3>Hope programs</h3>
+          <p>Christ-centered programs that bring people and animals together for healing and personal growth. Details to come from the founders.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="adopt" id="adopt">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">Adopt</p>
+        <h2>Bring one home</h2>
+        <p class="intro">When animals are ready, we post them on our Facebook page and open applications. Here is how it goes.</p>
+        <ol class="steps">
+          <li><div><b>Watch for an announcement</b><span>We share application links when a new group is ready.</span></div></li>
+          <li><div><b>Submit an application</b><span>Applications are reviewed in the order we receive them.</span></div></li>
+          <li><div><b>Our board reviews it</b><span>We contact you if your application is accepted.</span></div></li>
+        </ol>
+      </div>
+      <aside class="note">
+        <h3>Serious inquiries only</h3>
+        <p>Every animal here has already been through enough. We match each one carefully, so please apply only if you are ready for the commitment.</p>
+        <p>Available animals will appear on this page. For now, follow our Facebook page for the latest.</p>
+        <p style="margin-top:20px">
+          <a class="btn dark" href={siteConfig.facebook} target="_blank" rel="noopener">Follow on Facebook</a>
+          {siteConfig.features.faq && <a class="btn line" href="/faq/" style="margin-left:8px">Read the FAQ</a>}
+        </p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="give" id="give">
+    <div class="wrap">
+      <p class="eyebrow">Give</p>
+      <h2>Feed, shelter and heal</h2>
+      <p class="intro">Hay, farrier visits, vet bills and dog food add up fast. Donations and sponsorships keep the gates open.</p>
+      <div class="tiers">
+        <div class="tier"><h3>Give once</h3><p>Any amount helps with feed, medical care and supplies.</p></div>
+        <div class="tier"><h3>Sponsor an animal</h3><p>Cover the ongoing care of a horse or dog while it waits for a home.</p></div>
+        <div class="tier"><h3>Give your time</h3><p>Help with chores, fencing, transport and events. Reach out to volunteer.</p></div>
+      </div>
+      <div class="cta">
+        <a class="btn primary" href="#give">Donate with PayPal</a>
+        <a class="btn ghost" href="#visit">Ask about sponsoring</a>
+      </div>
+      <p class="pp">The PayPal button is a placeholder. The live site would link straight to the foundation's existing PayPal account and QR code.</p>
+    </div>
+  </section>
+
+  {latest.length > 0 && (
+    <section class="news" id="news">
+      <div class="wrap">
+        <div class="head">
+          <div><p class="eyebrow">News</p><h2>From the farm</h2></div>
+          <a href="/blog/">All posts</a>
+        </div>
+        <ul class="posts">{latest.map((p) => <PostRow post={p} level={3} />)}</ul>
+      </div>
+    </section>
+  )}
+
+  <section class="visit" id="visit">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">Contact</p>
+        <h2>Visit or get in touch</h2>
+        <p class="intro">Call or message us on Facebook. Please contact us before visiting so we can make sure someone is on the farm.</p>
+        <dl class="facts">
+          <dt>Address</dt><dd>{siteConfig.address[0]}<br />{siteConfig.address[1]}</dd>
+          <dt>Phone</dt><dd><a href={siteConfig.phoneHref}>{siteConfig.phone}</a></dd>
+          <dt>Facebook</dt><dd><a href={siteConfig.facebook} target="_blank" rel="noopener">Solid Rock Horse &amp; Hope Foundation</a></dd>
+        </dl>
+      </div>
+      <div class="map" role="img" aria-label="Map placeholder">Map of 575 Smith Brewer Rd, London, KY goes here</div>
+    </div>
+  </section>
+</Layout>

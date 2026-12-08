@@ -1,0 +1,27 @@
+---
+import { siteConfig } from '../site.config';
+const path = Astro.url.pathname;
+const nav = [
+  { href: '/#mission', label: 'Mission', show: true },
+  { href: '/#care', label: 'Our animals', show: true },
+  { href: '/#adopt', label: 'Adopt', show: true },
+  { href: '/#give', label: 'Give', show: true },
+  { href: '/faq/', label: 'FAQ', show: siteConfig.features.faq },
+  { href: '/blog/', label: 'Blog', show: siteConfig.features.blog },
+  { href: '/#visit', label: 'Contact', show: true },
+].filter((n) => n.show);
+const current = (href: string) => (href.startsWith('/#') ? false : path.startsWith(href));
+---
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label={`${siteConfig.name}, home`}>
+      <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#1d221e"/><path d="M22 7h4v7h6v4h-6v6h-4v-6h-6v-4h6z" fill="#d4872a"/><path d="M8 38c4-7 9-10 16-10s12 3 16 10z" fill="#4b6638"/><path d="M13 38l7-6 4 3 5-5 6 8z" fill="#f1efe9" opacity=".9"/></svg>
+      <span>Solid Rock<br>Horse &amp; Hope<small>Foundation Inc.</small></span>
+    </a>
+    <nav aria-label="Main">
+      <ul>
+        {nav.map((n) => <li><a href={n.href} aria-current={current(n.href) ? 'page' : undefined}>{n.label}</a></li>)}
+      </ul>
+    </nav>
+  </div>
+</header>

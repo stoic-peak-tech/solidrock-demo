@@ -1,0 +1,32 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import FaqList from '../../components/FaqList.astro';
+import { siteConfig } from '../../site.config';
+import { getFaqs } from '../../lib/content';
+if (!siteConfig.features.faq) return Astro.rewrite('/404');
+const faqs = await getFaqs();
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.data.question,
+    acceptedAnswer: { '@type': 'Answer', text: (f.body ?? '').trim() },
+  })),
+};
+---
+<Layout title="Frequently asked questions" description={`Answers about adopting, giving, volunteering and visiting ${siteConfig.name}.`} jsonLd={jsonLd}>
+  <div class="wrap page">
+    <h1>Frequently asked questions</h1>
+    <p class="lede">Answers about adopting, giving, volunteering and visiting the farm.</p>
+    <FaqList />
+    <div class="faq-more">
+      <h2>Still have a question?</h2>
+      <p>Call {siteConfig.phone} or message the foundation on Facebook.</p>
+      <div class="cta">
+        <a class="btn dark" href={siteConfig.phoneHref}>Call {siteConfig.phone}</a>
+        <a class="btn line" href={siteConfig.facebook} target="_blank" rel="noopener">Message on Facebook</a>
+      </div>
+    </div>
+  </div>
+</Layout>
