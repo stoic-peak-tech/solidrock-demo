@@ -1,0 +1,17 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PostRow from '../../components/PostRow.astro';
+import { siteConfig } from '../../site.config';
+import { getPosts } from '../../lib/content';
+if (!siteConfig.features.blog) return Astro.rewrite('/404');
+const posts = await getPosts();
+---
+<Layout title="Blog" description={`News and updates from ${siteConfig.name}.`}>
+  <div class="wrap page">
+    <h1>From the farm</h1>
+    <p class="lede">News and updates from Solid Rock Horse &amp; Hope.</p>
+    {posts.length === 0
+      ? <p>No posts yet. Check back soon.</p>
+      : <ul class="posts">{posts.map((p) => <PostRow post={p} />)}</ul>}
+  </div>
+</Layout>
